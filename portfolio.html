@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Isaac Sokol — Academic Writing Portfolio | ENC1102</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a44;
+    --navy-deep: #0a1f33;
+    --gold: #b08a3e;
+    --gold-light: #d4b06a;
+    --cream: #faf7f2;
+    --cream-dark: #f1ece1;
+    --ink: #1c1c1c;
+    --ink-soft: #3a3a3a;
+    --muted: #6e6e6e;
+    --line: #e4ddcf;
+    --card: #ffffff;
+    --shadow: 0 1px 3px rgba(15,42,68,0.06), 0 8px 24px rgba(15,42,68,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 42, 68, 0.97);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .nav-brand span { color: var(--gold-light); }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 6px;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    color: var(--cream);
+    background: rgba(255,255,255,0.08);
+  }
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--cream);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ---------- Header / Hero ---------- */
+  header.hero {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--cream);
+    padding: 90px 28px 110px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(176,138,62,0.12), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(176,138,62,0.08), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 900px; margin: 0 auto; }
+  .hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(20px, 2.4vw, 26px);
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 28px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-meta div { display: inline-flex; flex-direction: column; align-items: center; min-width: 120px; }
+  .hero-meta .label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .hero-meta .value { font-weight: 500; }
+
+  /* ---------- Main ---------- */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  section.essay {
+    background: var(--card);
+    margin: 56px 0;
+    padding: 56px 60px;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    scroll-margin-top: 80px;
+  }
+
+  .sec-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .sec-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+  }
+  .sec-meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .essay-body p {
+    margin-bottom: 1.15em;
+    color: var(--ink-soft);
+    text-align: justify;
+    hyphens: auto;
+  }
+  .essay-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 28px 0 12px;
+  }
+  .essay-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 22px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .essay-body h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 16px 0 6px;
+    font-style: italic;
+  }
+  .essay-body ul, .essay-body ol {
+    margin: 0 0 1.15em 1.4em;
+    color: var(--ink-soft);
+  }
+  .essay-body li { margin-bottom: 6px; }
+  .essay-body .label-tag {
+    display: inline-block;
+    background: var(--cream-dark);
+    color: var(--navy);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+    letter-spacing: 0.3px;
+  }
+  .works-cited {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .works-cited h4 {
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .works-cited p {
+    text-align: left;
+    margin-bottom: 10px;
+    padding-left: 24px;
+    text-indent: -24px;
+  }
+
+  /* ---------- Presentation slides ---------- */
+  .slides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .slide {
+    background: linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 26px 24px;
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .slide:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15,42,68,0.08);
+  }
+  .slide-num {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+  }
+  .slide h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .slide p { font-size: 14.5px; color: var(--ink-soft); }
+  .slide ul { font-size: 14.5px; margin-left: 18px; }
+  .note-box {
+    background: #fff8e8;
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin-top: 10px;
+    border-radius: 3px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--navy); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 80px;
+    padding: 40px 28px;
+    background: var(--navy-deep);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    font-size: 14px;
+  }
+  footer .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+  }
+  footer p { margin-bottom: 6px; }
+  footer .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 780px) {
+    .nav-inner { padding: 12px 18px; }
+    .nav-brand { font-size: 16px; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--navy-deep);
+      flex-direction: column;
+      padding: 12px 18px 18px;
+      gap: 2px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a {
+      padding: 10px 12px;
+      width: 100%;
+      border-radius: 4px;
+    }
+    .nav-toggle { display: inline-block; }
+    header.hero { padding: 60px 20px 72px; }
+    .hero-meta { flex-direction: column; gap: 14px; }
+    main { padding: 0 16px; }
+    section.essay {
+      padding: 36px 24px;
+      margin: 32px 0;
+    }
+    .essay-body p { text-align: left; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    section.essay { padding: 28px 20px; }
+    .sec-title { font-size: 26px; }
+  }
+
+  /* print friendliness */
+  @media print {
+    nav.topnav, footer { display: none; }
+    section.essay { box-shadow: none; border: none; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-brand">Isaac Sokol <span>— Portfolio</span></div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="#section-1">1. Anime</a></li>
+      <li><a href="#section-2">2. Toulmin Outline</a></li>
+      <li><a href="#section-3">3. Toulmin Paper</a></li>
+      <li><a href="#section-4">4. Presentation</a></li>
+      <li><a href="#section-5">5. Rogerian Outline</a></li>
+      <li><a href="#section-6">6. Rogerian Paper</a></li>
+      <li><a href="#section-7">7. Bound Feet</a></li>
+      <li><a href="#section-8">8. Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Academic Writing Portfolio</div>
+    <h1 class="hero-title">Isaac Sokol</h1>
+    <p class="hero-subtitle">A collection of work from College Composition II</p>
+    <div class="hero-meta">
+      <div><span class="label">Course</span><span class="value">ENC1102 — College Composition II</span></div>
+      <div><span class="label">Professor</span><span class="value">David Valladares</span></div>
+      <div><span class="label">Semester</span><span class="value">Spring 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ====== SECTION 1 ====== -->
+  <section class="essay" id="section-1">
+    <div class="sec-header">
+      <div class="sec-num">Section 01</div>
+      <h2 class="sec-title">Essay / Anime Assignment</h2>
+      <div class="sec-meta">Isaac Sokol — Professor Valladares — W26 ENC1102.0T3 — 25 January 2026</div>
+    </div>
+    <div class="essay-body">
+      <p>Episode 6 is about Dr. Stone, The Time Machine. The hosts make a comparison between H. G. Wells' 'The Time Machine' — and the anime 'Dr. Stone'. In this episode, the hosts argue that the analysis of anime and traditional literature is highly similar as they deal with related themes and ideas. Overall, the episode had good writing and insight into how, even though these writers tend to see things very differently in academia, they're more connected than one might think.</p>
+
+      <p>The episode presents several concepts from literature to support the similarities between the two pieces. One notion that leaped out at me was anachronism. The podcast defines anachronism as something that exists beyond its proper historical context or historical time scale. In The Time Machine, the Time Traveler brings Victorian ideas and assumptions into the distant future. Senku brings modern scientific knowledge back into an archaic, post-collapse earth in Dr. Stone. From a shared lens of anachronism, this episode effectively links a classic novel with an anime through a common literary device: it uses this as its shared literary tool.</p>
+
+      <p>A second major theme mentioned in the podcast concerns science versus tradition. Dr. Stone shows how Senku's scientific knowledge conflicts with the villagers' way of doing things, and how the hosts illustrate this type of conflict. It is what keeps the village together: traditions, myths, and rituals. But when Senku shows us science — for example, the introduction of medicine and technology — it wrecks those things, pitting old beliefs against new patterns of thought and straining older ones.</p>
+
+      <p>This notion is indeed evident in The Time Machine. As the Time Traveler travels into the future, logic and the principle of scientific reasoning guide his comprehension of the world around him. But the society he meets functions on unusual social systems that are not at all what he believes. The Time Traveler's rationale does not fit the traditions and realities observed by the people around him, placing tension between the scientific understanding and current ways of life like Senku's case.</p>
+
+      <p>And in closing, I found this podcast very fascinating and the comparisons and what points it made were great. If I were to critique a piece of the episode, it would, I would say, the episode's pacing, of course, was more of a lurching, which at times felt as if the two hosts were bouncing from one another around a bit. However, the way they connected the two of these texts and even the connections they drew between the two texts, it was an awesome insight, because they were so clear and precise in their references across the two pieces of literature, and I was really pleased that while manga as a whole is not stigmatized at this point in time, the general stigma of manga seems to be false, and I know going forward, I absolutely am going to look up to the manga community a different way.</p>
+
+      <div class="works-cited">
+        <h4>Works Cited</h4>
+        <p>Anime as Literature. "Dr. Stone and <em>The Time Machine</em> (Episode #6)." <em>YouTube</em>, www.youtube.com/watch?v=6uxYzGNbcJw.</p>
+        <p>Grammarly. <em>Grammarly</em>, www.grammarly.com.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 2 ====== -->
+  <section class="essay" id="section-2">
+    <div class="sec-header">
+      <div class="sec-num">Section 02</div>
+      <h2 class="sec-title">Toulmin Outline</h2>
+      <div class="sec-meta">The Roswell Incident and Institutional Trust</div>
+    </div>
+    <div class="essay-body">
+
+      <h3>Introduction</h3>
+      <p><span class="label-tag">Lead-in</span>In July 1947, debris was recovered from a ranch near Roswell, New Mexico. Shortly after the discovery, officials at Roswell Army Air Field issued a press release stating that a "flying disc" had been recovered. However, within twenty-four hours, military authorities retracted the statement and clarified that the debris was from a weather balloon. Decades later, in 1994, the U.S. Air Force released a report concluding that the recovered materials were part of Project Mogul, a classified balloon program developed to detect Soviet nuclear tests during the early Cold War.</p>
+
+      <p><span class="label-tag">Thesis</span>The conflicting statements issued by the U.S. military regarding the Roswell debris, combined with the delayed disclosure of Project Mogul, created lasting public distrust and continue to fuel speculation that the full truth about the incident has not been revealed.</p>
+
+      <h3>Body 1</h3>
+      <p><span class="label-tag">Topic Sentence</span>The first source of public distrust surrounding Roswell stems from the military's rapid reversal of its original "flying disc" statement.</p>
+
+      <h5>Subtopic 1: The "Flying Disc" Announcement</h5>
+      <p>Initially, the Roswell Army Air Field publicly announced that it had recovered a "flying disc," which immediately captured national attention.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> The July 8, 1947, press release explicitly used the phrase "flying disc," suggesting something extraordinary had been recovered.</li>
+        <li><strong>Detail 2:</strong> Newspapers across the country published the announcement, spreading the claim before any correction was issued.</li>
+      </ul>
+
+      <h5>Subtopic 2: The Rapid Retraction Raised Suspicion</h5>
+      <p>However, within twenty-four hours, military officials reversed the statement and reclassified the debris as a weather balloon.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> The speed of the correction made the initial announcement appear careless or misleading.</li>
+        <li><strong>Detail 2:</strong> Photographs of recovered debris were presented to the public, but many later argued the materials shown did not match the witness description.</li>
+      </ul>
+
+      <h5>Subtopic 3: Cold War Context Amplified Public Doubt</h5>
+      <p>This contradiction occurred during the early stages of the Cold War, a period already marked by secrecy and rising tensions.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> Government agencies were increasingly involved in classified programs, limiting public access to information.</li>
+        <li><strong>Detail 2:</strong> The broader atmosphere of secrecy made it easier for citizens to believe that officials might conceal sensitive information.</li>
+      </ul>
+
+      <h3>Body 2</h3>
+      <p><span class="label-tag">Transition</span>Although many critics argue that the government's actions were justified due to national security concerns, the handling of the Roswell incident still contributed to long-term public distrust.</p>
+
+      <h5>Subtopic 1: Counterclaim — National Security Justified Secrecy</h5>
+      <p>Supporters of the official explanation contend that secrecy surrounding Roswell was necessary during the early Cold War.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> Project Mogul was a classified surveillance program designed to detect Soviet nuclear activity, making disclosure a potential security risk.</li>
+        <li><strong>Detail 2:</strong> In 1947, protecting technological and intelligence advancements was considered critical to national defense.</li>
+      </ul>
+
+      <h5>Subtopic 2: Rebuttal — Lack of Transparency Undermines Credibility</h5>
+      <p>However, even if secrecy was justified at the time, the government's inconsistent messaging damaged its credibility.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> The initial "flying disc" announcement, followed by an abrupt correction, created confusion rather than clarity.</li>
+        <li><strong>Detail 2:</strong> When official narratives shift without clear explanation, the public may interpret the changes as concealment.</li>
+      </ul>
+
+      <h5>Subtopic 3: Long-Term Impact on Public Trust</h5>
+      <p>As a result, the Roswell incident became less about extraterrestrials and more about institutional trust.</p>
+      <ul>
+        <li><strong>Detail 1:</strong> The nearly five-decade delay before the 1994 Project Mogul explanation reinforced suspicions of withheld information.</li>
+        <li><strong>Detail 2:</strong> Continued ambiguity allowed conspiracy theories to thrive, demonstrating how early communication failures can have lasting consequences.</li>
+      </ul>
+
+      <h3>Concluding Paragraph</h3>
+      <p>The Roswell incident continues to generate speculation not solely because of extraterrestrial claims, but because of the government's inconsistent communication and delayed transparency. The initial "flying disc" announcement, followed by a rapid correction to a weather balloon, created confusion, while the decades-long delay before linking the debris to Project Mogul reinforced public skepticism. Ultimately, the incident illustrates how contradictory messaging and secrecy can weaken institutional credibility and allow conspiracy narratives to persist.</p>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 3 ====== -->
+  <section class="essay" id="section-3">
+    <div class="sec-header">
+      <div class="sec-num">Section 03</div>
+      <h2 class="sec-title">Toulmin Paper</h2>
+      <div class="sec-meta">Isaac Sokol — Professor Valladares — W26 ENC1102.0T3 — 8 March 2026</div>
+    </div>
+    <div class="essay-body">
+      <p>The 1947 Roswell case is among the major UFO (Unidentified Flying Objects) conspiracy theories that have played a crucial role in shaping the state's history, particularly in shaping public trust in government authority from the Cold War era to the present. This event took place in July 1947, when debris was recovered from a ranch near Roswell, New Mexico. After its recovery, Army Air Field officials issued a press release with the claim of a "flying disc" being recovered. No sooner did this statement go on air than the same officials retracted it within 24 hours, with a new story claiming the supposed object was not a flying disk but a weather balloon. Decades later, particularly in 1994, the United States Air Force, led another press conference revealing that the recovered object was not a weather balloon but an extraterrestrial material and specifically a part of Project Mogul, a classified balloon program developed to detect Soviet nuclear tests during the early Cold War (McConnell, 1999). The conflicting statements issued by the state's military over the years regarding the Roswell debris and the delayed disclosure of the true story of the project mogul have created a longstanding public distrust that continues to fuel speculation that the full truth about the incident has not yet been disclosed.</p>
+
+      <p>The Roswell case lays the foundation for the ongoing public distrust of the government. The fact that there is no traceable truth about the original "flying disc" statement and the contradictions thereafter present the continuity of his issue. From the foundations of these lies and contradictions, Roswell Army Air Field initially publicly announced that it had recovered a "flying disc," which immediately captured national attention, and only 24 hours later, the press release explicitly used the phrase "flying disc," suggesting something extraordinary had been recovered. As a result of these initial contradictions, the news media across the country published the announcement, spreading the claim before any correction was issued decades later. Though there are no further statements with a similar story, the initial lie has played a crucial role in shaping current public perceptions of it, leading to ongoing public trust issues.</p>
+
+      <p>Part of this question and controversy is centered on the rapid retraction of the initial statement about the "flying disc". It was a barely 24-hour timeframe that, according to the research, created public perceptions of the government trying to cover up their narrative and conceal the truth behind the terrestrial object. Fascinatingly, because this truth was never revealed, the correction also appeared misleading and careless. Concurrently, photographs of recovered debris were presented to the public. Still, many later argued that the materials shown did not match the witness description, which worsened public fear and overall distrust.</p>
+
+      <p>Besides the statements, the public's ability to correlate the found information with the object's actual physical appearance left them with more questions than answers. For instance, the object had a triangular skull with a metallic, egg-shaped craft or disc. The object's material also has a foil-like quality that, according to the eyewitnesses, appeared hard to bend. To the public, this created the impression that the object may be evidence of life in the space the government is trying to conceal. The inability to obtain a justified explanation of the mysterious object, therefore, left the public to offer their own. According to King (2019), some of these people contribute to the perception of alien bodies. Though the military tried to distance itself from these claims, there was no evidence to prove otherwise. Therefore, the public created their own truths while living with the understanding that the government was lying.</p>
+
+      <p>From a historical perspective, the events of this concealment, lies, and contradictions began during the Cold War. Meaning the concealment worsened a period already marked by rising sociopolitical tensions and secrecy. Meaning, the public was already aware that the military security team was using secrecy to justify certain aspects, and therefore, the Roswell incident further exacerbated the situation, deepening distrust. meaning, the lie was considered part of the government's program that limited public access to information, events that also heightened Cold War tensions and reshaped public perceptions of the government. According to King (2019), the burden of this distrust largely fell on the public's fear of the unknown and the lack of explanation, which left them unable to ignore the possibility of extraterrestrial life or of aliens being used as weapons during the war (DiSpezio, 2011).</p>
+
+      <p>Although many critics argue that the government's actions were justified due to national security concerns, the handling of the Roswell incident still contributed to long-term public distrust. For general understanding, it is important to note that the Project Mogul was among the top-secret Cold War programs and, therefore, the reason for the lie was primarily to protect the sensitive surveillance technology from the Soviet Union. Meaning, the disclosure of this project itself is a national security threat. Though this reasoning appears valid and logical, the perception of the early retraction of the information for the general public created a sense of fear about the concealment. From this understanding, the supporters of the government officials argue that these explanations about the secrecy surrounding the Cold War and the project were largely justified, as at the time protecting technological and intelligence advancements was considered critical to national defence. From this point of view, the reasons approach is logical and relevant to national security.</p>
+
+      <p>Though the claims of secrecy and national defense appear valid and logical for a cover-up, the overall strategy produced a flow of inconsistent government messaging, which undermined the credibility of the information shared. The initial "flying disc" announcement, followed by an abrupt correction, created confusion rather than clarity, as the government did not provide satisfactory information about the claims or the retraction; as a result, the public did not know the top secrets. The lies, therefore, formed the foundation of public perceptions, which, in this case, centered on the idea that the government is not to be trusted (Weaver, &amp; McAndrew, 1995). Mening, when official narratives shift without a clear explanation, the public may interpret the changes as concealment and not clarity.</p>
+
+      <p>This perception and the resulting distrust took a turn for the worse in the public's eyes when the same statement was retracted again decades later. The nearly five-decade delay before the 1994 Project Mogul explanation reinforced suspicions of withheld information as supported by ither findings (McConnell, 1999). And to the public, the perception of the government being untrustworthy was emphasized. Continued ambiguity allowed conspiracy theories to thrive, demonstrating how early communication failures can have lasting consequences (Kloor, 2019). As a result, the Roswell incident became less about extraterrestrials and more about institutional trust; clear evidence of the longstanding effects of the governmental lies to the public. According to research, these lies have continued to shape public perceptions and government distrust. For example, statistical research by the Pew Research Centre reveals that, at present, the rate of public distrust of the government has been below since the late 1940s and late 1950s. As of 2020, the government's trust rating stands at only 17% (Bell &amp; Bell, 2025). This indicates that the Roswell incident played a crucial role in shaping public perceptions and trust in the government's engagement and its role in public wellness.</p>
+
+      <p>The Roswell incident continues to generate speculation not solely because of extraterrestrial claims, but because of the government's inconsistent communication and delayed transparency. The initial "flying disc" announcement, followed by a rapid correction to a weather balloon, created confusion, and the fact that there was no supportive evidence or explanations for the initial claims created a lack of clarity and fear among the population, especially considering that at the same time, the Cold War was only starting. The decades-long delay in linking the debris to Project Mogul reinforced public skepticism and justified perceptions of the government as untrustworthy. Though the later explanation offered a justified and logical view of the initial concealment, the initial information had already shaped the public perceptions of the government inconsistent messaging and lack of satisfactory explanations. in the present time, these contradictions and the whole Roswell incidence created the foundation of the lies in the government and lack of trust issues that continue to shape the presently evidenced distrust on the same government. In a nutshell, the incident illustrates how contradictory messaging and secrecy can weaken institutional credibility and allow conspiracy narratives to persist.</p>
+
+      <div class="works-cited">
+        <h4>References</h4>
+        <p>Bell, P., &amp; Bell, P. (2025, December 5). <em>Public Trust in Government: 1958–2025</em>. Pew Research Center. https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/</p>
+        <p>DiSpezio, M. A. (2011). Alien contact: Proof positive or a case of let's play pretend? <em>Science Scope</em>, 34(7). https://www.jstor.org/stable/43184111</p>
+        <p>King, A. E. (2019, December 14). <em>The Roswell Incident: Conspiracy into the Unknown – Urban Fictionary</em>. https://sites.smith.edu/fys169-f19/2019/12/14/the-roswell-incident-conspiracy-into-the-unknown/</p>
+        <p>Kloor, K. (2019). UFOs won't go away. <em>Issues in Science and Technology</em>, 35(3), 49–56. https://www.jstor.org/stable/26949023</p>
+        <p>McConnell, A. A. (1999). Roswell, Hanger 84. <em>Journal of Medical Ethics</em>, 25(6), 528. https://pmc.ncbi.nlm.nih.gov/articles/PMC479307/</p>
+        <p>Weaver, R. L., &amp; McAndrew, J. (1995). <em>The Roswell Report: Fact versus Fiction in the New Mexico Desert</em>; 1428994920. https://apps.dtic.mil/sti/citations/ADA326148</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 4 ====== -->
+  <section class="essay" id="section-4">
+    <div class="sec-header">
+      <div class="sec-num">Section 04</div>
+      <h2 class="sec-title">Presentation</h2>
+      <div class="sec-meta">The Roswell Incident and Public Trust in the Cold War Era — Pietro Martins, Isaac Sokol, Aris Pantzalis</div>
+    </div>
+    <div class="essay-body">
+
+      <div class="slides">
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 01</div>
+          <h4>The Roswell Incident and Public Trust in the Cold War Era</h4>
+          <p><strong>Presenters:</strong> Pietro Martins, Isaac Sokol, Aris Pantzalis</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 02</div>
+          <h4>Historical Background: What Happened in 1947?</h4>
+          <ul>
+            <li>In July 1947, debris was recovered near Roswell, New Mexico.</li>
+            <li>Roswell Army Air Field issued a press release saying that a "flying disc" had been recovered.</li>
+            <li>Within 24 hours, the statement was corrected to label the debris as a weather balloon.</li>
+            <li>In 1994, the U.S. Air Force concluded the debris came from Project Mogul, a classified balloon program designed to detect Soviet nuclear tests.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 03</div>
+          <h4>Roswell and the Impact of Cold War Secrecy</h4>
+          <p>The Roswell incident demonstrates firsthand how Cold War military secrecy and shifting official explanations fostered long-term public distrust in the U.S. government.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 04</div>
+          <h4>The First Narrative: The "Flying Disc" Announcement (The Press Release)</h4>
+          <ul>
+            <li>On July 8, 1947, Roswell Army Air Field officially announced the recovery of a "flying disc."</li>
+            <li>The release was written by U.S. Army Air Forces (USAAF) Public Information Officer Walter Haut and approved by his colleague Colonel William Blanchard.</li>
+            <li>Within 24 hours, Brigadier General of the USAAF, Roger Ramey, corrected the statement and displayed balloon debris to the press.</li>
+            <li>This rapid reversal created confusion at the very beginning of the incident.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 05</div>
+          <h4>The Classified Explanation: Project Mogul</h4>
+          <ul>
+            <li>In 1994, the U.S. Air Force released <em>The Roswell Report: Fact vs. Fiction in the New Mexico Desert</em>.</li>
+            <li>The report concluded the debris came from Project Mogul, a classified balloon array used to detect Soviet nuclear tests.</li>
+            <li>Because Mogul was classified, full details could not be shown to the public in 1947.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 06</div>
+          <h4>Why Changing Narratives Matter</h4>
+          <ul>
+            <li>In the context of the early Cold War, secrecy was common, but it also fueled suspicion.</li>
+            <li>When governments change official explanations and withhold classified information, public trust can weaken.</li>
+            <li>Rapid shifts in narrative, even if caused by secrecy rather than deception, create space for speculation.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 07</div>
+          <h4>Shifting Explanations and Public Trust</h4>
+          <ul>
+            <li>The shift from "flying disc" to "weather balloon" and later to "classified Project Mogul" is a prime example of how secrecy shaped public understanding. Each explanation altered the public's perceived meaning of the event.</li>
+            <li>In 1947, the official press release suggested something extraordinary had been recovered. Yet, within 24 hours, that statement was reversed and replaced with a far more ordinary explanation. Then decades later, the government introduced a third explanation tied to a previously classified Cold War surveillance program.</li>
+            <li>Although the classified nature of the program may explain why full details were not initially disclosed to the public, the changing narrative created is a curious inconsistency.</li>
+            <li>When official explanations change over time, especially when critical information is revealed many decades later, the public may interpret those shifts as concealment rather than correction. Even if the underlying cause was military secrecy rather than deception, the government's changing explanations shaped public perception and contributed to lasting suspicion as a result.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 08</div>
+          <h4>The Official Position and Alternative Interpretation (Rebuttal)</h4>
+          <p>On the Roswell incident, no declassified U.S. government report admits to lying about extraterrestrials, conducting an alien cover-up, or intentionally deceiving the public about non-human craft.</p>
+          <p style="margin-top:8px;">The official position of the United States Air Force, from its 1994 and 1997 reports, is that:</p>
+          <ul>
+            <li>The initial "flying disc" announcement was an error.</li>
+            <li>The debris originated from Project Mogul, a classified balloon program designed to detect Soviet nuclear tests.</li>
+          </ul>
+          <p style="margin-top:8px;">Later claims of alien bodies were misidentified anthropomorphic (human-shaped) test dummies used in 1950s high-altitude experiments.</p>
+          <p style="margin-top:8px;">Because Project Mogul was highly classified and involved unusual balloon arrays with radar reflectors, the confusion in 1947 can be explained without involving anything extraterrestrial.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 09</div>
+          <h4>Transparency, Secrecy, and the Legacy of Roswell</h4>
+          <p>The events at Roswell do not provide verified evidence of extraterrestrial life. However, they are a prime example of how Cold War military secrecy and evolving official explanations contributed to long-term public skepticism.</p>
+          <p style="margin-top:8px;"><strong>The historical record shows that:</strong></p>
+          <ul>
+            <li>The original "flying disc" press release was issued.</li>
+            <li>It was retracted within 24 hours.</li>
+            <li>Project Mogul was classified at the time.</li>
+            <li>Full details were not publicly disclosed until decades later.</li>
+            <li>There is no declassified document proving intentional deception about extraterrestrials.</li>
+          </ul>
+          <p style="margin-top:8px;">Yet the sequence of changing explanations — from "flying disc" to "weather balloon" to "classified Project Mogul" — emphasizes how secrecy and delayed transparency can fuel public skepticism. The legacy of Roswell highlights the importance of transparency in supporting public trust.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 10</div>
+          <h4>Annotated Bibliography — FBI Vault</h4>
+          <p><strong>Federal Bureau of Investigation.</strong> <em>Roswell UFO Part 01 (Final)</em>. FBI Records: The Vault.</p>
+          <p style="margin-top:8px;">This FBI Vault file contains declassified documents and correspondence connected to the Roswell UFO topic. The materials show how federal authorities handled inquiries and recorded information circulating about Roswell, including public interest and rumor transmission. The file functions as primary documentation of government record-keeping rather than an argument for what "really happened."</p>
+          <p style="margin-top:8px;">Because it is an official FBI archive, this is a highly credible primary source. Its limitation is that it does not offer a single explanatory narrative or definitive conclusion; it is best used to support factual claims about what was documented and how the government processed the issue, not to "prove" extraterrestrials.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 11</div>
+          <h4>Annotated Bibliography — Britannica</h4>
+          <p><strong>Tikkanen, Amy.</strong> "Roswell Incident." <em>Encyclopaedia Britannica</em>, 3 July 2018.</p>
+          <p style="margin-top:8px;">This Britannica entry summarizes the 1947 event and the evolution of major explanations associated with Roswell, including the initial "flying disc" story, the balloon explanation, and later government conclusions tied to Cold War programs. It is useful for establishing background context and a neutral overview of the controversy's historical footprint.</p>
+          <p style="margin-top:8px;">Britannica is a credible reference source with editorial oversight, making it reliable for general orientation. However, it is a foundational summary and should not be treated as the strongest "evidence"; it works best as context while government reports and primary records carry the claim of value.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 12</div>
+          <h4>Annotated Bibliography — USAF 1995</h4>
+          <p><strong>United States Air Force.</strong> <em>The Roswell Report: Fact versus Fiction in the New Mexico Desert</em>. Department of the Air Force, 1995.</p>
+          <p style="margin-top:8px;">This official Air Force report presents the government's investigation into the Roswell incident and argues that the debris was associated with a classified Cold War–era program (Project Mogul). It addresses why early public messaging differed from later explanations and frames that shift within the context of classification and limited disclosure practices.</p>
+          <p style="margin-top:8px;">As an official government publication, this report is a highly authoritative source for the Air Force's position and the documentation it includes. Its limitation is perspective: it represents an institutional explanation, so your analysis should treat it as the strongest articulation of the official case while still acknowledging that institutional incentives can shape what is emphasized or omitted.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 13</div>
+          <h4>Annotated Bibliography — USAF 1997</h4>
+          <p><strong>United States Air Force.</strong> <em>The Roswell Report: Case Closed</em>. Headquarters United States Air Force, 1997.</p>
+          <p style="margin-top:8px;">This follow-up Air Force report focuses on claims that "alien bodies" were recovered and concludes these accounts likely stem from misidentification of later military activities (including anthropomorphic test dummies) and from the way memories and timelines can compress across decades. The report is designed to answer the most persistent public claims that remained after the first investigation.</p>
+          <p style="margin-top:8px;">This is a strong, credible government source because it is an official publication and directly addresses the most sensational allegations with a detailed alternative explanation. As with the 1995 report, its main limitation is that it reflects the government's institutional perspective; for Toulmin value-claims, it is still extremely useful because it documents how shifting official narratives can affect public trust.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 14</div>
+          <h4>Annotated Bibliography — DiSpezio</h4>
+          <p><strong>DiSpezio, Michael A.</strong> "Alien Contact: Proof Positive or a Case of Let's Play Pretend?" <em>Science Scope</em>, vol. 34, no. 7, 2011, pp. 72–75.</p>
+          <ul>
+            <li>This article examines how claims of alien contact are evaluated through scientific reasoning and critical thinking. DiSpezio discusses the difference between evidence-based investigation and imaginative speculation, encouraging readers to apply skepticism when assessing extraordinary claims. The piece is particularly useful for distinguishing between scientific proof and cultural belief.</li>
+            <li>For this presentation, the source supports the broader argument that public interpretation of Roswell was shaped less by verified evidence and more by speculation amplified through uncertainty. It reinforces the idea presented in the slides that changing official explanations created space for public imagination and distrust. As a science education publication, it is credible in promoting critical evaluation, though it focuses more on reasoning frameworks than on Roswell specifically.</li>
+          </ul>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 15</div>
+          <h4>Annotated Bibliography — McConnell</h4>
+          <p><strong>McConnell, A. A.</strong> "Roswell, Hanger 84." <em>Journal of Medical Ethics</em>, vol. 25, no. 6, 1999, pp. 528–528.</p>
+          <p style="margin-top:8px;">McConnell's brief commentary reflects on the Roswell narrative and its ethical dimensions, particularly the implications of secrecy and alleged government concealment. By appearing in a medical ethics journal, the article frames Roswell not only as a historical event but as a case study in transparency and public accountability.</p>
+          <p style="margin-top:8px;">This source directly connects to the presentation's emphasis on how secrecy during the Cold War shaped public trust. Even though the article is concise, it helps explain how ethical concerns about truth-telling and institutional honesty persist decades after the event. Its limitation is its brevity, but its disciplinary lens adds depth to the argument about trust and government credibility.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 16</div>
+          <h4>Annotated Bibliography — Banks</h4>
+          <p><strong>Banks, Amanda Carson.</strong> <em>The Journal of American Folklore</em>, vol. 111, no. 442, 1998, pp. 448–50.</p>
+          <p style="margin-top:8px;">Banks analyzes Roswell as a piece of modern American folklore, exploring how the incident evolved from a brief 1947 news story into a lasting cultural myth. The article highlights how collective memory, storytelling, and media reinterpretations shaped the public understanding of the event over time.</p>
+          <p style="margin-top:8px;">This source is especially valuable for the section of the presentation discussing how changing narratives contributed to long-term suspicion. It supports the idea that even after official explanations were issued (weather balloon, Project Mogul), the cultural narrative continued to grow independently. As a study of folklore, it does not aim to prove or disprove the existence of extraterrestrials, but rather to explain why the story endured. This helps reinforce the argument that secrecy and delayed transparency allowed alternative narratives to flourish.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 17</div>
+          <h4>Annotated Bibliography — Kloor</h4>
+          <p><strong>Kloor, Keith.</strong> "UFOs Won't Go Away." <em>Issues in Science and Technology</em>, vol. 35, no. 3, 2019, pp. 49–56.</p>
+          <p style="margin-top:8px;">Kloor examines the persistence of UFO belief in American society, particularly in light of renewed government disclosures and media attention. The article discusses how secrecy, partial disclosures, and ambiguous official statements have kept UFO discussions alive rather than resolved.</p>
+          <p style="margin-top:8px;">This source strongly supports the presentation's thesis that shifting official explanations contributes to skepticism. It demonstrates that Roswell's legacy extends into modern discussions of transparency and public trust. Because it is published in a policy-oriented science journal, it offers a contemporary perspective on how institutions handle sensitive information. Its strength lies in connecting historical secrecy to present-day public suspicion.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 18</div>
+          <h4>Annotated Bibliography — Bainbridge</h4>
+          <p><strong>Bainbridge, William Sims.</strong> "Extraterrestrial Tales." <em>Science</em>, vol. 279, no. 5351, 1998, pp. 671–671.</p>
+          <p style="margin-top:8px;">Bainbridge explores why stories of extraterrestrials persist within modern society, framing them as reflections of social anxieties and cultural imagination rather than confirmed scientific discoveries. The article considers how belief systems form around uncertainty and how such narratives gain legitimacy through repetition.</p>
+          <p style="margin-top:8px;">This source supports the presentation's claim that Roswell became symbolic beyond the original 1947 event. It reinforces the idea that once public trust is weakened by shifting explanations, alternative interpretations gain strength. Published in <em>Science</em>, the article carries strong academic credibility, though its focus is sociological rather than strictly historical. It is most useful for explaining why Roswell's impact lasted decades.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-num">SLIDE 19</div>
+          <h4>Works Cited</h4>
+          <ul>
+            <li>Federal Bureau of Investigation. <em>Roswell UFO Part 01 (Final)</em>. FBI Records: The Vault.</li>
+            <li>Tikkanen, Amy. "Roswell Incident." <em>Encyclopaedia Britannica</em>, 3 July 2018.</li>
+            <li>United States Air Force. <em>The Roswell Report: Fact versus Fiction in the New Mexico Desert</em>. Department of the Air Force, 1995.</li>
+            <li>United States Air Force. <em>The Roswell Report: Case Closed</em>. Headquarters United States Air Force, 1997.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 5 ====== -->
+  <section class="essay" id="section-5">
+    <div class="sec-header">
+      <div class="sec-num">Section 05</div>
+      <h2 class="sec-title">Rogerian Outline</h2>
+      <div class="sec-meta">Isaac Sokol — ENC1102 — 1 April 2026</div>
+    </div>
+    <div class="essay-body">
+
+      <h3>Rogerian Argument Outline: ICE and Immigration Enforcement</h3>
+
+      <h4>Introduction / Issue Overview</h4>
+      <ul>
+        <li><strong>Hook:</strong> Immigration and Customs Enforcement (ICE) has become one of the most controversial parts of the immigration debate in the United States. Supporters believe strong enforcement is necessary to protect national security and uphold immigration law, while critics argue that current ICE practices often violate human rights and due process.</li>
+        <li><strong>Background:</strong>
+          <ul>
+            <li>ICE has expanded detention centers, deportation efforts, and cooperation with state governments.</li>
+            <li>Recent debates have focused on detention conditions, the treatment of families, and whether enforcement has become too aggressive.</li>
+          </ul>
+        </li>
+        <li><strong>Neutral Thesis:</strong> Although many Americans believe immigration laws must be enforced, others believe ICE's current methods create unnecessary harm. A balanced approach should preserve border security and enforcement while also protecting due process, humane treatment, and the rights of immigrants.</li>
+      </ul>
+
+      <h4>Opposing Perspective #1: Support for ICE and Stronger Immigration Enforcement</h4>
+      <h5>Main Claim</h5>
+      <p>ICE is necessary because the government has a responsibility to enforce immigration law, protect the border, and remove people who enter or remain in the country illegally.</p>
+
+      <h5>Key Points</h5>
+      <ol>
+        <li>Strong enforcement discourages illegal immigration.</li>
+        <li>ICE helps identify and remove immigrants with criminal records or who may threaten public safety.</li>
+        <li>Supporters argue that if laws are not enforced, immigration becomes unfair to people who follow the legal process.</li>
+        <li>Some believe stronger detention and deportation policies protect jobs, government resources, and national security.</li>
+      </ol>
+
+      <h5>Evidence / Sources Supporting This Side</h5>
+      <ul>
+        <li>ICE supporters argue that detention capacity must increase to allow the government to remove more undocumented immigrants.</li>
+        <li>Some officials argue that the agency has struggled because there are not enough detention beds or resources.</li>
+        <li>State governments such as Florida have supported larger detention centers and stronger partnerships with ICE.</li>
+      </ul>
+
+      <h5>Sources for the Pro-ICE Side</h5>
+      <ol>
+        <li>"As Money Rushed In, ICE's Rapid Expansion Stalled Out" — argues that ICE needs more detention space and resources.</li>
+        <li>"Tough Talk" by James Bowman — argues that ICE officers are carrying out lawful duties and that opposition has become too extreme.</li>
+        <li>Government statements regarding "Alligator Alcatraz" and state-run detention facilities.</li>
+        <li>News and policy arguments that stronger ICE operations improve public safety and discourage illegal immigration.</li>
+      </ol>
+
+      <h4>Opposing Perspective #2: Criticism of ICE and Current Immigration Practices</h4>
+      <h5>Main Claim</h5>
+      <p>Critics argue that ICE often uses excessive force, creates fear in communities, and violates the rights of immigrants through poor detention conditions and lack of due process.</p>
+
+      <h5>Key Points</h5>
+      <ol>
+        <li>Detention centers are often overcrowded and conditions may be unsafe or inhumane.</li>
+        <li>Immigrants can lose access to lawyers, family members, healthcare, and due process.</li>
+        <li>Critics argue that ICE sometimes detains people who have legal status or pending immigration cases.</li>
+        <li>Aggressive raids and confrontations can damage trust between immigrant communities and law enforcement.</li>
+      </ol>
+
+      <h5>Evidence / Sources Supporting This Side</h5>
+      <ul>
+        <li>Reports describe detainees being held in overcrowded cells without proper care.</li>
+        <li>Journalists and advocacy groups have documented aggressive raids, fear in immigrant communities, and cases where immigrants disappeared into a "black hole" of detention.</li>
+        <li>Medical professionals warn that ICE activity can prevent immigrants from seeking healthcare.</li>
+        <li>Critics argue that detention centers such as "Alligator Alcatraz" avoid accountability and may violate environmental and constitutional protections.</li>
+      </ul>
+
+      <h5>Sources for the Anti-ICE Side</h5>
+      <ol>
+        <li>"The Ministry of Due Process" — documents an immigrant with legal status who struggled to contact a lawyer and almost faced deportation.</li>
+        <li>"When ICE Comes to Work: Defending Access to Healthcare" — explains how ICE activity harms healthcare access and patient safety.</li>
+        <li>"ICE Fishing in Minneapolis" — describes intimidation, protests, and fear caused by ICE raids.</li>
+        <li>Harvard Law Review article on the South Florida Detention Facility ("Alligator Alcatraz") — argues that the facility raises human rights and accountability concerns.</li>
+      </ol>
+
+      <h4>Common Ground Between Both Sides</h4>
+      <p>Both sides agree that:</p>
+      <ol>
+        <li>The United States has the right to enforce immigration laws.</li>
+        <li>Dangerous criminals should be removed from the country.</li>
+        <li>The immigration system is currently broken and needs reform.</li>
+        <li>Immigrants should still be treated fairly and humanely.</li>
+        <li>The government should be transparent and accountable.</li>
+      </ol>
+
+      <h4>Proposed Compromise / Rogerian Solution</h4>
+      <ul>
+        <li>ICE should continue to focus on immigrants who have committed serious crimes or who threaten public safety rather than targeting large numbers of nonviolent immigrants.</li>
+        <li>All detention centers should be required to meet stronger standards for healthcare, safety, legal access, and humane treatment.</li>
+        <li>Immigrants should always have access to lawyers, family members, and clear information about their cases.</li>
+        <li>The government should increase legal immigration pathways and improve the immigration court system so cases can be handled faster.</li>
+        <li>Independent oversight should review ICE operations to make sure agents follow the law and protect civil rights.</li>
+      </ul>
+
+      <h4>Concluding Statement</h4>
+      <p>A Rogerian approach recognizes that both sides have valid concerns. Americans want secure borders and fair laws, but they also want people to be treated with dignity. The best solution is not to completely eliminate ICE or allow unlimited enforcement. Instead, the country should create an immigration system that is both secure and humane.</p>
+
+    </div>
+  </section>
+
+  <!-- ====== SECTION 6 ====== -->
+  <section class="essay" id="section-6">
+    <div class="sec-header">
+      <div class="sec-num">Section 06</div>
+      <h2 class="sec-title">Rogerian Paper</h2>
+      <div class="sec-meta">Between Security and Humanity: Reforming ICE for a Fair Immigration System — 14 April 2026</div>
+    </div>
+    <div class="essay-body">
+
+      <p>Over recent years, U.S. Immigration and Customs Enforcement (ICE) has evolved into one of the federal agencies whose mission is causing the greatest divisions among American citizens regarding policy, principles/values and what is considered morally acceptable. ICE has increased its operations, capacity for detaining immigrants and level of cooperation with state governments; all with the purpose of enforcing federal immigration laws. However, while some individuals view ICE's efforts as reasonable, lawful responses to unauthorized immigration; many others believe that ICE has gone beyond being overly zealous and now recklessly disregards the rights/lives of those it meets. While the debate over ICE can be viewed as merely another political disagreement; it represents far greater underlying tensions about which groups of people should be entitled to have their inherent worth recognized/dignified by America's legal system.</p>
+
+      <p>At the core of this dispute is an important issue: Can the U.S. enforce its immigration law(s) with effectiveness and humanness? Many Americans feel immigration laws must be enforced; however, there are many who also think that ICE is causing unnecessary harm to individuals, families, and communities through their present methods. A balanced method will provide for border security as well as legal enforcement while providing for the protection of due process, humane treatment, and the rights of every person inside the borders of this country. The initial step in creating a viable solution will be understanding both sides' point of view — and where those points of views coincide.</p>
+
+      <p>ICE supporters believe the Agency is an essential part of upholding U.S. Laws. The U.S. has long-standing laws (Immigration Legal Framework) governing how individuals may legally immigrate to the U.S. Those entering or remaining within the country illegally do so outside of the established processes. Reports on ICE's internal issues indicate that ICE has faced significant difficulties due to resource shortages, including a lack of detention capacity sufficient to support the number of people the Government wishes to detain. Despite being given significant amounts of money, the Agency still cannot provide the necessary infrastructure to carry out their mission at the level demanded by advocates for enforcement, thus, causing deportations to be delayed and backlogs to persist ("As Money Rushed In"). Therefore, from this viewpoint, public frustration with ICE is misplaced; instead of the problem being the Agency is too powerful, it is because the Agency has always lacked the resources to fulfill its congressionally-mandated mission.</p>
+
+      <p>Proponents for stricter enforcement believe that Immigration and Customs Enforcement (ICE) is crucial to law enforcement by identifying and deporting undocumented immigrant felons who put society at risk. According to James Bowman in his article "Tough Talk," because anti-ICE sentiment has grown to be both radicalized and highly politicized, many ICE employees are unable to enforce laws as legally authorized by Congress and the executive branch without facing intense negative backlash. Advocates for state-based detention centers — such as some located in Florida — assert that collaboration between states and the federal government is necessary for controlling large-scale unauthorized immigration. Therefore, they claim that attacking ICE will undermine the credibility of a legitimate U.S. immigration system from which millions of honest hard-working immigrants are able to achieve success using it.</p>
+
+      <p>Critics of ICE contend that this agency's method of conducting deportations has resulted in extensive and documented damage to both those immigrants who may be in the U.S. for legitimate reasons (i.e., legal entitlement) as well as to the broader community due to fear and avoidance of other services and/or involvement with law enforcement. The document titled "The Ministry of Due Process" describes an instance where an individual with lawful status experienced difficulty in contacting an attorney, was at risk of being wrongly deported, and described an arrest/detention process that is so obscure that the detainee did not receive counsel, had no contact with their family or received no information regarding the nature of the charges against them for multiple days ("Ministry"). Rather than merely representing individual errors on the part of ICE, these examples represent patterns of behavior inherent within the way that ICE makes arrests, manages its detainees and communicates with the immigration court system. In addition to causing harm to those immediately involved in deportation procedures, aggressive enforcement practices by ICE also create broad-based fears resulting in a reluctance among some communities to seek out essential services, reduce cooperation with local police departments, and cause a loss of social cohesion/trust which can contribute to greater levels of crime within neighborhoods.</p>
+
+      <p>The working conditions in many ICE Detention centers have been under intense scrutiny. Reports from journalists and advocacy groups include descriptions of overpopulation; poor medical treatment; and an alarming lack of accountability at various locations around the United States. A Harvard Law Review analysis of the South Florida ICE Detention center commonly referred to as "Alcatraz Alligator," describes how this facility evades the oversight that would normally be applicable to Federal Detention Centers thereby providing very limited avenues for detainees to seek remedies when their living conditions violate constitutional standards and raise significant environmental and human rights issues. In addition, healthcare professionals have expressed concern that ICE Enforcement Activity surrounding medical facilities deters immigrant individuals from receiving medical attention because these individuals are afraid of being identified or apprehended by Immigration Agents, thus jeopardizing the overall public health services that all community residents rely upon (Marte et al. 76). Aggressive enforcement can create distrust that is difficult to repair.</p>
+
+      <p>There is still much in common between those supporting and opposing the existing practices of U.S. Immigration Customs Enforcement (ICE) regarding how they could possibly find some kind of resolution. Most would agree, even though it appears they may never agree on what the best way is to enforce immigration law; The U.S. government certainly has the authority and obligation to do so. All parties also have agreed that an individual committing a serious crime should suffer legal consequences. There is general agreement that the immigration system is "broken" and needs to be completely overhauled as soon as possible. Lastly, most would agree that all individuals, regardless of their immigration status, deserve to be treated with some basic level of dignity and fairness. While these are very important agreements, they provide a solid base upon which real, workable reforms can begin to take shape if both sides will step out of all or nothing thinking and start moving toward solutions based on common values.</p>
+
+      <p>Beginning with a Rogerian approach to immigration enforcement allows one to avoid focusing on whose perspective is entirely correct. Instead, an appropriate focus would be to determine which policies may meet the needs of each party's reasonable expectations. By focusing the priorities of ICE on those individuals who have committed serious criminal offenses, as opposed to conducting large-scale sweeps targeting individuals who have made no violent offense yet have lived productive lives contributing to their community, it will provide ICE the opportunity to utilize its limited resources more efficiently. As reported by media outlets covering ICE activities in cities such as Minneapolis, the effects of such broad enforcement measures result in the destabilization of the very same communities they seek to improve public safety in. In response to the increased presence of ICE in communities, students often leave school early; businesses often close; and citizens flee from participation in civic and legal systems designed to protect them (as seen in "ICE Fishing"). Additionally, increasing available legal immigration options and providing adequate funding to support U.S. Immigration Court infrastructures could assist in resolving the backlogs currently experienced by many immigrants. The continued existence of these backlogs results in lengthy periods of uncertainty for many immigrants resulting in conditions ripe for frustration and/or injury among all parties participating in this ongoing debate.</p>
+
+      <p>The need to have meaningful reforms require the enforcement of nationwide standards for all holding centers (detention) operated by Immigration &amp; Customs Enforcement. Nationwide standards should be created to include health care access, legal counsel, family visits and quality of life issues. Additionally, there needs to be an independent organization overseeing ICE to ensure that all activities being performed by ICE are constitutional. Reforms as mentioned will not close down ICE nor limit the U.S. Government from enforcing immigration laws. What these reforms will do is create a method for ICE to more effectively target those who are breaking the law while making the process more open and fairer. When the enforcement of immigration laws is done fairly and about the rights of everyone involved in the enforcement process, the public will see that a humane border is possible at the same time that our borders are secure. Most Americans believe that we can have both a humane border and a secure border, but only if the enforcement of immigration laws is fair, reasonable and respects the rights of all individuals involved in the enforcement process.</p>
+
+      <div class="works-cited">
+        <h4>References</h4>
+        <p>"As Money Rushed In, ICE's Rapid Expansion Stalled Out." <em>The New York Times</em>, 8 Aug. 2018, www.nytimes.com/2018/08/08/us/ice-detention-expansion.html.</p>
+        <p>Bowman, James. "Tough Talk." <em>The New Criterion</em>, vol. 37, no. 3, Nov. 2018, pp. 12–17.</p>
+        <p>"ICE Fishing in Minneapolis." <em>Star Tribune</em>, 15 June 2018, www.startribune.com/ice-fishing-in-minneapolis/485662742/.</p>
+        <p>"Immigration Detention and Due Process." <em>Harvard Law Review</em>, vol. 134, no. 6, Apr. 2021, pp. 1836–1865.</p>
+        <p>Marte, Denise, et al. "When ICE Comes to Work: Defending Access to Healthcare." <em>Rhode Island Medical Journal</em>, vol. 109, Feb. 2026, pp. 75–77.</p>
+        <p>"The Ministry of Due Process." <em>The New Yorker</em>, 14 Oct. 2019, www.newyorker.com/magazine/2019/10/14/the-ministry-of-due-process.</p>
+        <p>U.S. Department of Homeland Security. <em>Immigration and Customs Enforcement Detention Standards</em>. DHS.gov, 2023, www.dhs.gov/publication/ice-detention-standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 7 ====== -->
+  <section class="essay" id="section-7">
+    <div class="sec-header">
+      <div class="sec-num">Section 07</div>
+      <h2 class="sec-title">Bound Feet Paper</h2>
+      <div class="sec-meta">Response and Evaluation of "Bound Feet" by Jung Chang</div>
+    </div>
+    <div class="essay-body">
+      <p>In the essay "Bound Feet," Jung Chang tells a powerful and emotional story about the Chinese tradition of foot binding through the story of her own grandmother. The essay is very clear in its opposition to the Chinese tradition of foot binding, and it does this by showing the cruelty of the tradition and the cultural forces behind it. The argument of the essay is that foot binding is a cruel tradition and that it was made possible because of cultural beliefs. Through the use of description, the essay tells a story about how women were made to suffer because of cultural beliefs. The essay is good because it not only shows the cruelty of foot binding but also explains the cultural forces behind it.</p>
+
+      <p>Chang describes the process of foot binding in great detail, showing the suffering young girls went through with much pain at such a young age. Her grandmother had her feet bound when she was two years old, with cloth wrapped tightly around her feet to force her toes to point inward and break the arch. A stone is put on top of the feet to force this to happen, which caused much pain, making her grandmother scream with pain and even pass out. This went on for years, with her feet constantly bound to ensure they did not heal. These examples show the reader that the practice of foot binding was not only for beauty but also caused much pain. Chang's imagery helps the reader understand the reality of this practice.</p>
+
+      <p>In addition, Chang not only explains the pain but also explains the reason why the mothers wanted to bind their daughters' feet in spite of the pain. In the Chinese culture, small feet were considered beautiful. They were referred to as the three-inch golden lilies. Women with small feet were more likely to find husbands than those who had not undergone the process. In fact, women who had not undergone the process were considered shameful. The mothers believed that by binding their daughters' feet, they were ensuring the daughters' happiness. This formed a cycle where women forced the practice on their daughters.</p>
+
+      <p>Conclusively, Chang's essay can be regarded as a powerful condemnation of foot binding, which not only focuses on the physical effects but also delves into the emotional impacts. The essay, in this case, focuses more on the pain and infections that Chang's grandmother underwent because of foot binding. It, however, also focuses on the role that society plays in the perpetuation of harmful traditions. The fact that an individual feels confined to follow a certain tradition can be noted in the essay. Therefore, in conclusion, Bound Feet can be regarded as an essay that challenges the reader to think about the impacts that traditions have, especially when they are not critically analyzed.</p>
+
+      <div class="works-cited">
+        <h4>Works Cited</h4>
+        <p>Chang, Jung. "Bound Feet." <em>Wild Swans: Three Daughters of China</em>, Simon and Schuster, 1991.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 8 ====== -->
+  <section class="essay" id="section-8">
+    <div class="sec-header">
+      <div class="sec-num">Section 08 — Bonus</div>
+      <h2 class="sec-title">Course Reflection</h2>
+      <div class="sec-meta">Isaac Sokol — English Composition II — 23 April 2026</div>
+    </div>
+    <div class="essay-body">
+      <p>My English Composition II experience this semester has honestly been one of the best classes I've taken so far. Its immediate standout was that it was the only class I had taken in person this semester. By returning to a physical classroom, it mattered so much to me. Rather than just doing assignments in an online space, I really felt involved and present and connected to what we were learning. It provided me with something for the week, and made the learning feel more grounded and engaging. My Professor David Valladares was responsible for a significant part of its amazing success, which is why I loved this class. I was sincerely so impressed at how he handled the class. His approach of breaking through complicated matter in a way that makes sense, especially on analyzing arguments and the arguments that they raise, helps to realize people with differing opinions. "Instead of just telling us how to think, he always forced us to look at the other side." That approach did make discussion more meaningful and helped me deepen my understanding of the material in a way that he probably might have liked alone. On top of that, he is extremely well-spoken and thorough when he explains things which made it easy to stay focused and interested during lectures.</p>
+
+      <p>I also really liked the overall layout and style of the class. And unlike in much of the other classes where you learn to work by yourself, in this one, you had to work together. For that reason I was even able to develop friendships with people I was given to work with. Working in groups made class more interactive and less stressful while also allowing us to share ideas and learn from it. That is some of the social aspect that contributed a lot to how much I enjoyed going to class.</p>
+
+      <p>One of the biggest takeaways of this class for me is that it has changed my approach to information. Prior to this course, I might have found things that are presented as a kind of rote knowledge not enough and do not make any meaningful analysis on them. But Professor Valladares stressed being skeptical, and not simply accepting everything at face value. He always invited students to do a bit of questioning, source-analysis and critical thinking as to what we are being read or heard. This mindset has honestly stayed with me, and will be beneficial beyond this class, in a society in which so much information is ever-present and continuously being introduced.</p>
+
+      <p>English Composition II became, for me, a class that I learned so much from and also enjoyed. So long as you are in a classroom in person, have the most interesting teaching on your side, and people you can make friends with, it is a great experience. Most importantly, it was a way for me to grow as a thinker, to question, to analyze not just to accept things at face value.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="divider"></div>
+  <p class="name">Isaac Sokol</p>
+  <p>ENC1102 — College Composition II</p>
+  <p>Professor David Valladares · Spring 2026</p>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('primary-nav');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // close menu on link tap (mobile)
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (links.classList.contains('open')) {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
